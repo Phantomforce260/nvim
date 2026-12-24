@@ -7,17 +7,18 @@ let g:my_themes = [
     \ 'sorbet',
     \ 'lunaperche',
     \ 'retrobox',
-    \ 'zaibatsu',
+    \ 'zaibatsu'
     \ ]
 
 " Pick a random theme
-let g:rand_index = rand() % len(g:my_themes)
-
 try
-    execute 'colorscheme ' . g:my_themes[g:rand_index]
+    execute 'colorscheme ' . g:my_themes[rand() % len(g:my_themes)]
 catch
     colorscheme habamax
 endtry
+
+" 0 = false, 1 = true
+let transparent_bg = 0
 
 set clipboard=unnamedplus   " Synchronizes the system clipboard with Neovim's clipboard
 
@@ -59,31 +60,31 @@ set secure                  " Disables potentially dangerous commands in local .
 "set wrap                   " Enable this to allow overflowing lines to wrap
 set nowrap                  " Enable this to allow overflowing lines to continue out of the window view.
 
+set incsearch               " Shows search matches incrementally while typing
+set smartcase               " Makes search case-sensitive only when the pattern has uppercase letters
+
+set updatetime=300          " Milliseconds of idle time before CursorHold triggers and swap is written
+set timeoutlen=500          " Milliseconds to wait for a mapped key sequence to complete
 
 set backspace=indent,eol,start                            " Allows backspacing over indentation, line breaks, and insert start
 set hidden                                                " Keeps unsaved buffers open when switching to another buffer
-
-set incsearch                                             " Shows search matches incrementally while typing
-set smartcase                                             " Makes search case-sensitive only when the pattern has uppercase letters
 
 set wildmenu                                              " Shows a menu for command-line completion candidates
 set wildmode=longest:full,full                            " Completes to longest common match, then cycles through full matches
 set wildignore+=*.o,*.obj,*.pyc,*.class                   " Ignores compiled/object files in command-line completion
 set wildignore+=*/.git/*,*/node_modules/*,*/__pycache__/* " Ignores common VCS, dependency, and cache directories in completion
 
-set showcmd                                               " Displays incomplete commands in the bottom-right corner
-set showmode                                              " Displays the current editor mode (e.g., -- INSERT --)
-
-set updatetime=300                                        " Milliseconds of idle time before CursorHold triggers and swap is written
-set timeoutlen=500                                        " Milliseconds to wait for a mapped key sequence to complete
-
 set list                                                  " Displays invisible characters such as tabs and trailing spaces
 set listchars=tab:»·,trail:·,extends:>,precedes:<         " Defines how invisible characters are rendered
 
+" Make the background transparent. My terminal is transparent and I want to
+" keep my background visible.
+if transparent_bg
+    hi Normal guibg=NONE ctermbg=NONE
+endif
+
 " Search throughout the project using grep
 nnoremap <leader>g :grep!
-
-filetype plugin indent on                           " Enables filetype detection, filetype plugins, and indent scripts
 
 " I type fast, and I have a habit of accidentally typing :W and :Q instead of :w and :q.
 " So I just binded :W and :Q to their lowercase counterparts.
@@ -114,14 +115,6 @@ inoremap <expr> <CR> <SID>SmartEnter()
 " have no effect on Windows terminals.
 let &t_SI = "\e[5 q"
 let &t_EI = "\e[2 q"
-
-let transparent_bg = 0
-
-" Make the background transparent. My terminal is transparent and I want to
-" keep my background visible.
-if transparent_bg
-    hi Normal guibg=NONE ctermbg=NONE
-endif
 
 " When undodir is enabled, persistent backups are stored in the cwd. This is
 " really annoying, so I move them to a dedicated local cache.
