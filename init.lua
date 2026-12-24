@@ -26,6 +26,12 @@ require("lazy").setup(
         { import = "plugins" },
         { import = "themes" },
         { import = "lsp" },
+        {
+            dir = "~/Documents/Github/Phantom/omni.nvim",
+            config = function()
+                require "omni"
+            end
+        }
     },
     { rocks = { enabled = false } }
 )
